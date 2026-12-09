@@ -1,0 +1,77 @@
+import 'package:animoo/core/resources/border_radius_manager.dart';
+import 'package:animoo/core/resources/colors_manager.dart';
+import 'package:animoo/core/resources/fonts_size_manager.dart';
+import 'package:animoo/core/resources/padding_manager.dart';
+import 'package:flutter/material.dart';
+
+class CustomTextFormField extends StatelessWidget {
+  const new({
+    super.key,
+    this.hintText,
+    this.borderRadius,
+    this.suffixIcon,
+    this.obscureText = false,
+    this.validator,
+    required this.keyboardType,
+  });
+
+  final String? hintText;
+  final double? borderRadius;
+  final Widget? suffixIcon;
+  final bool obscureText;
+  final String? Function(String?)? validator;
+  final TextInputType? keyboardType;
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      keyboardType: keyboardType,
+      obscureText: obscureText,
+      obscuringCharacter: '*',
+      validator: validator,
+      style: TextStyle(
+        color: ColorsManager.kPrimaryColor,
+        fontSize: FontsSizeManager.s14,
+      ),
+      decoration: InputDecoration(
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: PaddingManager.pw14,
+          vertical: PaddingManager.ph14,
+        ),
+        isDense: true,
+        suffixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0),
+        suffixIcon: Padding(padding: EdgeInsets.zero, child: suffixIcon),
+        filled: true,
+        fillColor: ColorsManager.kLightWhiteColor,
+        hintText: hintText,
+        hintStyle: TextStyle(color: ColorsManager.kGrey2Color),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: ColorsManager.kLightWhiteColor),
+          borderRadius: BorderRadius.circular(
+            borderRadius ?? BorderRadiusManager.br10,
+          ),
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(
+            borderRadius ?? BorderRadiusManager.br10,
+          ),
+          borderSide: BorderSide(
+            color: ColorsManager.kLightWhiteColor,
+            width: 1,
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(
+            borderRadius ?? BorderRadiusManager.br10,
+          ),
+          borderSide: BorderSide(color: ColorsManager.kPrimaryColor, width: 1),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(
+            borderRadius ?? BorderRadiusManager.br10,
+          ),
+          borderSide: BorderSide(color: ColorsManager.kRedColor, width: 1),
+        ),
+      ),
+    );
+  }
+}

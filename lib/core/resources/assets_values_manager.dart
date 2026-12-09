@@ -9,4 +9,5 @@ class FontsManager {
   FontsManager._();
   static const String originalSurferFontFamily = 'OriginalSurfer';
   static const String otamaFontFamily = 'Otama';
+  static const String poppinsFontFamily = 'Poppins';
 }

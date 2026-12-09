@@ -79,6 +79,9 @@ flutter:
     - family: Otama
       fonts:
         - asset: assets/fonts/Otama-ep.otf
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
        
   #
   # For details regarding fonts from package dependencies,
