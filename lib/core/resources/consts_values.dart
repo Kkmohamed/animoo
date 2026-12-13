@@ -1,5 +1,6 @@
 class ConstsValuesManager {
   static const String animoo = 'Animoo';
+  static const String back = 'Back';
   static const String login = 'Log In';
   static const String email = 'Email';
   static const String password = 'Password';

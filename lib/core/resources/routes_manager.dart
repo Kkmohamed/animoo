@@ -3,6 +3,8 @@ import 'package:animoo/view/login/screen/login_page.dart';
 import 'package:animoo/view/signup/screen/signup_page.dart';
 import 'package:flutter/material.dart';
 
+import '../../view/forget_password/screen/forget_password_page.dart';
+
 class RoutesManager {
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     Widget widget;
@@ -12,6 +14,10 @@ class RoutesManager {
         break;
       case RoutesName.signupPage:
         widget = SignupPage();
+        break;
+      case RoutesName.forgetPassword:
+        widget = ForgetPasswordPage();
+        break;
       default:
         widget = UnknownRoutePage();
     }
@@ -22,4 +28,5 @@ class RoutesManager {
 class RoutesName {
   static const String loginPage = '/';
   static const String signupPage = '/signup';
+  static const String forgetPassword = '/forgetPassword';
 }

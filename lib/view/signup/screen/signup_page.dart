@@ -34,7 +34,11 @@ class SignupPage extends StatelessWidget {
                   ),
                   AppButton(onPressed: () {}, text: ConstsValuesManager.signUp),
                   VerticalSpace(height: HeightManager.h8),
-                  BottomNavBarSignUpPage(onPressedAtLogin: () {}),
+                  BottomNavBarSignUpPage(
+                    onPressedAtLogin: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
                   VerticalSpace(height: HeightManager.h20),
                 ],
               ),

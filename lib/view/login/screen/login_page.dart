@@ -34,7 +34,11 @@ class LoginPage extends StatelessWidget {
                     formKey: GlobalKey(),
                     visible: false,
                   ),
-                  ForgetPasswordLogin(onPressedAtForgetPassword: () {}),
+                  ForgetPasswordLogin(
+                    onPressedAtForgetPassword: () {
+                      Navigator.pushNamed(context, RoutesName.forgetPassword);
+                    },
+                  ),
                   VerticalSpace(height: HeightManager.h61),
                   AppButton(onPressed: () {}, text: ConstsValuesManager.login),
                 ],
