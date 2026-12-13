@@ -37,6 +37,7 @@ class LoginForm extends StatelessWidget {
           ),
           VerticalSpace(height: HeightManager.h6),
           CustomTextFormField(
+            controller: TextEditingController(),
             keyboardType: TextInputType.emailAddress,
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
@@ -62,6 +63,7 @@ class LoginForm extends StatelessWidget {
           ),
           VerticalSpace(height: HeightManager.h6),
           CustomTextFormField(
+            controller: TextEditingController(),
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
                 return ConstsValuesManager.enterYourPassword;

@@ -10,6 +10,8 @@ import 'package:animoo/view/login/widgets/login_form.dart';
 import 'package:animoo/view/login/widgets/title_login_page.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/resources/routes_manager.dart';
+
 class LoginPage extends StatelessWidget {
   const new({super.key});
 
@@ -17,29 +19,35 @@ class LoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SizedBox(
-          width: double.infinity,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: PaddingManager.pw18),
-            child: Column(
-              children: [
-                AppLogoAndTitleidget(),
-                VerticalSpace(height: HeightManager.h9_15),
-                TitleLoginPage(),
-                LoginForm(
-                  onPressedAtEye: () {},
-                  formKey: GlobalKey(),
-                  visible: false,
-                ),
-                ForgetPasswordLogin(onPressedAtForgetPassword: () {}),
-                VerticalSpace(height: HeightManager.h31),
-                AppButton(onPressed: () {}, text: ConstsValuesManager.login),
-              ],
+        child: SingleChildScrollView(
+          child: SizedBox(
+            width: double.infinity,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: PaddingManager.pw18),
+              child: Column(
+                children: [
+                  AppLogoAndTitleidget(),
+                  VerticalSpace(height: HeightManager.h9_15),
+                  TitleLoginPage(),
+                  LoginForm(
+                    onPressedAtEye: () {},
+                    formKey: GlobalKey(),
+                    visible: false,
+                  ),
+                  ForgetPasswordLogin(onPressedAtForgetPassword: () {}),
+                  VerticalSpace(height: HeightManager.h61),
+                  AppButton(onPressed: () {}, text: ConstsValuesManager.login),
+                ],
+              ),
             ),
           ),
         ),
       ),
-      bottomNavigationBar: BottomNavBarLoginPage(onPressedAtSignUp: () {}),
+      bottomNavigationBar: BottomNavBarLoginPage(
+        onPressedAtSignUp: () {
+          Navigator.pushNamed(context, RoutesName.signupPage);
+        },
+      ),
     );
   }
 }
