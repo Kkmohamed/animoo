@@ -15,17 +15,19 @@ class CustomRequiredPasswordField extends StatelessWidget {
     super.key,
     required this.title,
     required this.hintText,
-
     required this.onPressedAtEye,
     required this.visible,
     required this.controller,
+    this.useValidate = true,
+    this.onChanged,
   });
   final String title;
   final String hintText;
   final void Function()? onPressedAtEye;
   final bool visible;
   final TextEditingController controller;
-
+  final bool useValidate;
+  final Function(String value)? onChanged;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -44,11 +46,14 @@ class CustomRequiredPasswordField extends StatelessWidget {
         VerticalSpace(height: HeightManager.h6),
         CustomTextFormField(
           controller: controller,
-          validator: (value) {
-            return AppValidators.passwordValidator(value);
-          },
+          validator: useValidate
+              ? (value) {
+                  return AppValidators.passwordValidator(value);
+                }
+              : null,
           keyboardType: TextInputType.visiblePassword,
           obscureText: true,
+          onChanged: onChanged,
           suffixIcon: IconButton(
             padding: EdgeInsets.zero,
             onPressed: onPressedAtEye,

@@ -50,4 +50,19 @@ class AppValidators {
     RegExp regExp = RegExp(pattern);
     return regExp.hasMatch(value);
   }
+
+  static String? phoneValidator(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return ConstsValuesManager.enterYourPhone;
+    } else if (!isPhone(value.trim())) {
+      return ConstsValuesManager.pleaseEnterAValidPhoneNumber;
+    }
+    return null;
+  }
+
+  static bool isPhone(String value) {
+    String pattern = r'^(\+20|0)?1[0125][0-9]{8}$';
+    RegExp regExp = RegExp(pattern);
+    return regExp.hasMatch(value);
+  }
 }

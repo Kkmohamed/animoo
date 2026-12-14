@@ -26,6 +26,7 @@ class SignUpForm extends StatelessWidget {
     required this.confirmPasswordController,
     required this.onPressedAtEyeConfirmPassword,
     required this.visibleConfirmPassword,
+    required this.onChangedPassword,
   });
   final GlobalKey<FormState> formKey;
   final void Function()? onPressedAtEyePassword;
@@ -38,6 +39,8 @@ class SignUpForm extends StatelessWidget {
   final TextEditingController phoneController;
   final TextEditingController passwordController;
   final TextEditingController confirmPasswordController;
+
+  final Function(String value) onChangedPassword;
 
   @override
   Widget build(BuildContext context) {
@@ -77,9 +80,14 @@ class SignUpForm extends StatelessWidget {
             title: ConstsValuesManager.phone,
             hintText: ConstsValuesManager.enterYourPhone,
             controller: phoneController,
+            validator: (value) {
+              return AppValidators.phoneValidator(value);
+            },
           ),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredPasswordField(
+            useValidate: false,
+            onChanged: onChangedPassword,
             onPressedAtEye: onPressedAtEyePassword,
             visible: visiblePassword,
             title: ConstsValuesManager.password,
@@ -90,6 +98,8 @@ class SignUpForm extends StatelessWidget {
           RequiredRulesForPasswordSignUpPage(),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredPasswordField(
+            onChanged: onChangedPassword,
+            useValidate: false,
             onPressedAtEye: onPressedAtEyeConfirmPassword,
             visible: visibleConfirmPassword,
             title: ConstsValuesManager.confirmPassword,

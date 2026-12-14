@@ -11,5 +11,7 @@ class ColorsManager {
   static const Color kGrey4Color = Color(0xff696969);
   static const Color kLightWhiteColor = Color(0xffF6F6F6);
   static const Color kRedColor = Color(0xffFC1B1A);
+  static const Color kBoldRedColor = Color(0xffE60000);
   static const Color kLightGreyColor = Color(0xffEDEDED);
+  static const Color kGreenColor = Color(0xff08A43A);
 }

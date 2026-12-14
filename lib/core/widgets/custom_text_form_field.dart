@@ -1,7 +1,6 @@
 import 'package:animoo/core/resources/border_radius_manager.dart';
 import 'package:animoo/core/resources/colors_manager.dart';
 import 'package:animoo/core/resources/fonts_size_manager.dart';
-import 'package:animoo/core/resources/height_manager.dart';
 import 'package:animoo/core/resources/padding_manager.dart';
 import 'package:flutter/material.dart';
 
@@ -35,7 +34,7 @@ class CustomTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: HeightManager.h44,
+      // height: HeightManager.h44,
       child: TextFormField(
         focusNode: focusNode,
         textAlign: textAlign ?? TextAlign.start,
@@ -52,12 +51,13 @@ class CustomTextFormField extends StatelessWidget {
           color: ColorsManager.kPrimaryColor,
           fontSize: FontsSizeManager.s14,
         ),
+        autovalidateMode: AutovalidateMode.onUserInteraction,
         decoration: InputDecoration(
+          isDense: true,
           contentPadding: EdgeInsets.symmetric(
             horizontal: PaddingManager.pw14,
             vertical: PaddingManager.ph14,
           ),
-
           suffixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0),
           suffixIcon: Padding(padding: EdgeInsets.zero, child: suffixIcon),
           filled: true,
@@ -89,6 +89,12 @@ class CustomTextFormField extends StatelessWidget {
             ),
           ),
           errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(
+              borderRadius ?? BorderRadiusManager.br10,
+            ),
+            borderSide: BorderSide(color: ColorsManager.kRedColor, width: 1),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(
               borderRadius ?? BorderRadiusManager.br10,
             ),

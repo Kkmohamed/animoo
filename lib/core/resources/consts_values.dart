@@ -48,14 +48,16 @@ class ConstsValuesManager {
       "Last Name Must Be At Least Three Characters";
   static const String thisFieldIsRequired = "This Field Is Required";
   static const String pleaseEnterAValidEmail = "Please Enter A Valid Email";
+  static const String pleaseEnterAValidPhoneNumber =
+      "Please Enter A Valid Phone Number";
 }
 
 class ConstsListManager {
-  static const List<String> passwordRulrsRequirements = [
-    'Minimum 12 characters',
-    'At least one uppercase letter',
-    'At least one lowercase letter',
-    'At least one special character',
-    'At least one number',
+  static List<Map<String, dynamic>> passwordRulrsRequirements = [
+    {"title": 'Minimum 12 characters', "valid": false},
+    {"title": 'At least one uppercase letter', "valid": false},
+    {"title": 'At least one lowercase letter', "valid": false},
+    {"title": 'At least one special character', "valid": false},
+    {"title": 'At least one number', "valid": false},
   ];
 }

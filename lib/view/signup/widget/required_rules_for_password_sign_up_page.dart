@@ -1,4 +1,5 @@
 import 'package:animoo/core/resources/assets_values_manager.dart';
+import 'package:animoo/core/resources/colors_manager.dart';
 import 'package:animoo/core/resources/consts_values.dart';
 import 'package:animoo/core/resources/fonts_size_manager.dart';
 import 'package:animoo/core/resources/height_manager.dart';
@@ -17,7 +18,10 @@ class RequiredRulesForPasswordSignUpPage extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TitleRules(),
+        if (ConstsListManager.passwordRulrsRequirements.any(
+          (element) => element["valid"] == false,
+        ))
+          TitleRules(),
         VerticalSpace(height: HeightManager.h11),
         ListView.separated(
           shrinkWrap: true,
@@ -27,6 +31,8 @@ class RequiredRulesForPasswordSignUpPage extends StatelessWidget {
             return VerticalSpace(height: HeightManager.h5);
           },
           itemBuilder: (context, index) {
+            bool isValid =
+                ConstsListManager.passwordRulrsRequirements[index]["valid"];
             return RichText(
               text: TextSpan(
                 children: [
@@ -37,12 +43,19 @@ class RequiredRulesForPasswordSignUpPage extends StatelessWidget {
                   ),
                   WidgetSpan(child: HorizontalSpace(width: WidthManager.w2)),
                   TextSpan(
-                    text: ConstsListManager.passwordRulrsRequirements[index],
+                    text: ConstsListManager
+                        .passwordRulrsRequirements[index]["title"],
+
                     style: TextStyle(
-                      color: Colors.red,
+                      color: isValid
+                          ? ColorsManager.kGreenColor
+                          : ColorsManager.kRedColor,
                       fontSize: FontsSizeManager.s9,
                       fontFamily: FontsManager.poppinsFontFamily,
                       fontWeight: FontWeight.w700,
+                      decoration: isValid
+                          ? TextDecoration.lineThrough
+                          : TextDecoration.none,
                     ),
                   ),
                 ],
