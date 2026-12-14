@@ -14,26 +14,37 @@ class CustomTextFormField extends StatelessWidget {
     this.obscureText = false,
     this.validator,
     required this.keyboardType,
-    required this.controller,
+    this.controller,
+    this.fillColor,
+    this.textAlign,
+    this.focusNode,
+    this.onChanged,
   });
 
   final String? hintText;
-  final TextEditingController controller;
+  final TextEditingController? controller;
   final double? borderRadius;
   final Widget? suffixIcon;
   final bool obscureText;
   final String? Function(String?)? validator;
   final TextInputType? keyboardType;
+  final Color? fillColor;
+  final TextAlign? textAlign;
+  final FocusNode? focusNode;
+  final Function(String)? onChanged;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: HeightManager.h44,
       child: TextFormField(
+        focusNode: focusNode,
+        textAlign: textAlign ?? TextAlign.start,
         controller: controller,
         keyboardType: keyboardType,
         onTapOutside: (event) {
           FocusScope.of(context).unfocus();
         },
+        onChanged: onChanged,
         obscureText: obscureText,
         obscuringCharacter: '*',
         validator: validator,
@@ -50,7 +61,7 @@ class CustomTextFormField extends StatelessWidget {
           suffixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0),
           suffixIcon: Padding(padding: EdgeInsets.zero, child: suffixIcon),
           filled: true,
-          fillColor: ColorsManager.kLightWhiteColor,
+          fillColor: fillColor ?? ColorsManager.kLightWhiteColor,
           hintText: hintText,
           hintStyle: TextStyle(color: ColorsManager.kGrey2Color),
           enabledBorder: OutlineInputBorder(

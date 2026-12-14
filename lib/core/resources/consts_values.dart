@@ -5,7 +5,9 @@ class ConstsValuesManager {
   static const String email = 'Email';
   static const String confirm = 'Confirm';
   static const String password = 'Password';
+  static const String newPassword = 'New Password';
   static const String confirmPassword = 'Confirm Password';
+  static const String createNewPassword = 'Create New Password';
   static const String forgetYourPassword = 'Forget Your Password ?';
   static const String otpVerfication = 'OTP Verfication';
   static const String
@@ -36,8 +38,16 @@ class ConstsValuesManager {
   static const String selectFile = 'Select file';
   static const String selectYourImage = 'Select Image';
   static const String sendCode = 'Send Code';
+  static const String submit = 'Submit';
 
   static const String cancel = 'Cancel';
+
+  static const String firstNameMustBeAtLeastThreeCharacters =
+      "First Name Must Be At Least Three Characters";
+  static const String lastNameMustBeAtLeastThreeCharacters =
+      "Last Name Must Be At Least Three Characters";
+  static const String thisFieldIsRequired = "This Field Is Required";
+  static const String pleaseEnterAValidEmail = "Please Enter A Valid Email";
 }
 
 class ConstsListManager {

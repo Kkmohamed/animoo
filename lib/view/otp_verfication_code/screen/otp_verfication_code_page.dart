@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/resources/height_manager.dart';
 import '../../../core/widgets/spacing/vertical_space.dart';
+import '../../../core/widgets/verfications/app_otp_verfication_text_field.dart';
 
 class OtpVerficationPage extends StatelessWidget {
   const OtpVerficationPage({super.key});
@@ -51,11 +52,17 @@ class OtpVerficationPage extends StatelessWidget {
                   ),
                 ),
                 VerticalSpace(height: HeightManager.h41),
-
+                AppOtpVerificationTextField(
+                  onCompleted: (value) {
+                    Navigator.of(context)
+                        .pushNamed(RoutesName.createNewPassword);
+                  },
+                ),
                 VerticalSpace(height: HeightManager.h151),
                 AppButton(
                   onPressed: () {
-                    Navigator.of(context).pushNamed(RoutesName.otpVerfication);
+                    Navigator.of(context)
+                        .pushNamed(RoutesName.createNewPassword);
                   },
                   text: ConstsValuesManager.confirm,
                 ),

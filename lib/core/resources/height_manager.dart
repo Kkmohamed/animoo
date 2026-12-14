@@ -5,6 +5,7 @@ class HeightManager {
   static double h6 = 6.h;
   static double h8 = 8.h;
   static double h9_15 = 9.15.h;
+  static double h10 = 10.h;
   static double h11 = 11.h;
   static double h16 = 16.h;
   static double h20 = 20.h;
@@ -15,5 +16,6 @@ class HeightManager {
   static double h44 = 44.h;
   static double h58 = 58.h;
   static double h61 = 61.h;
+  static double h82 = 82.h;
   static double h151 = 151.h;
 }

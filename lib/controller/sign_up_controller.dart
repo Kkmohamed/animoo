@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+
+class SignUpController {
+  late GlobalKey<FormState> formKey;
+  late TextEditingController firstNameController;
+  late TextEditingController lastNameController;
+  late TextEditingController emailController;
+  late TextEditingController phoneController;
+  late TextEditingController passwordController;
+  late TextEditingController confirmPasswordController;
+  bool visiblePassword = false;
+  bool visibleConfirmPassword = false;
+
+  void initState() {
+    initControllers();
+  }
+
+  void dispose() {
+    disposeControllers();
+  }
+
+  void initControllers() {
+    formKey = GlobalKey<FormState>();
+    firstNameController = TextEditingController();
+    lastNameController = TextEditingController();
+    emailController = TextEditingController();
+    phoneController = TextEditingController();
+    passwordController = TextEditingController();
+    confirmPasswordController = TextEditingController();
+  }
+
+  void disposeControllers() {
+    firstNameController.dispose();
+    lastNameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+  }
+
+  SignUpController() {
+    initState();
+  }
+}

@@ -1,3 +1,4 @@
+import 'package:animoo/core/functions/app_validators.dart';
 import 'package:animoo/core/resources/assets_values_manager.dart';
 import 'package:animoo/core/resources/colors_manager.dart';
 import 'package:animoo/core/resources/fonts_size_manager.dart';
@@ -12,15 +13,32 @@ import '../../../core/resources/consts_values.dart';
 import '../../../core/widgets/custom_select_image_widget.dart';
 
 class SignUpForm extends StatelessWidget {
-  const new({
+  const SignUpForm({
     super.key,
     required this.formKey,
-    required this.onPressedAtEye,
-    required this.visible,
+    required this.onPressedAtEyePassword,
+    required this.visiblePassword,
+    required this.firstNameController,
+    required this.lastNameController,
+    required this.emailController,
+    required this.phoneController,
+    required this.passwordController,
+    required this.confirmPasswordController,
+    required this.onPressedAtEyeConfirmPassword,
+    required this.visibleConfirmPassword,
   });
   final GlobalKey<FormState> formKey;
-  final void Function()? onPressedAtEye;
-  final bool visible;
+  final void Function()? onPressedAtEyePassword;
+  final void Function()? onPressedAtEyeConfirmPassword;
+  final bool visiblePassword;
+  final bool visibleConfirmPassword;
+  final TextEditingController firstNameController;
+  final TextEditingController lastNameController;
+  final TextEditingController emailController;
+  final TextEditingController phoneController;
+  final TextEditingController passwordController;
+  final TextEditingController confirmPasswordController;
+
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -29,45 +47,54 @@ class SignUpForm extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomRequiredField(
+            validator: (value) {
+              return AppValidators.firstNameValidator(value);
+            },
             title: ConstsValuesManager.firstName,
             hintText: ConstsValuesManager.enterYourFirstName,
-            controller: TextEditingController(),
+            controller: firstNameController,
           ),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredField(
+            validator: (value) {
+              return AppValidators.lastNameValidator(value);
+            },
             title: ConstsValuesManager.lastName,
             hintText: ConstsValuesManager.enterYourLastName,
-            controller: TextEditingController(),
+            controller: lastNameController,
           ),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredField(
             title: ConstsValuesManager.email,
             hintText: ConstsValuesManager.enterYourEmailAddress,
-            controller: TextEditingController(),
+            controller: emailController,
+            validator: (value) {
+              return AppValidators.emailValidator(value);
+            },
           ),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredField(
             title: ConstsValuesManager.phone,
             hintText: ConstsValuesManager.enterYourPhone,
-            controller: TextEditingController(),
+            controller: phoneController,
           ),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredPasswordField(
-            onPressedAtEye: () {},
-            visible: true,
+            onPressedAtEye: onPressedAtEyePassword,
+            visible: visiblePassword,
             title: ConstsValuesManager.password,
             hintText: ConstsValuesManager.enterYourPassword,
-            controller: TextEditingController(),
+            controller: passwordController,
           ),
           VerticalSpace(height: HeightManager.h8),
           RequiredRulesForPasswordSignUpPage(),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredPasswordField(
-            onPressedAtEye: () {},
-            visible: true,
+            onPressedAtEye: onPressedAtEyeConfirmPassword,
+            visible: visibleConfirmPassword,
             title: ConstsValuesManager.confirmPassword,
             hintText: ConstsValuesManager.enterYourPassword,
-            controller: TextEditingController(),
+            controller: confirmPasswordController,
           ),
           VerticalSpace(height: HeightManager.h16),
           Text(

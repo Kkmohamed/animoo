@@ -1,3 +1,4 @@
+import 'package:animoo/core/functions/app_validators.dart';
 import 'package:animoo/core/widgets/spacing/vertical_space.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -44,10 +45,7 @@ class CustomRequiredPasswordField extends StatelessWidget {
         CustomTextFormField(
           controller: controller,
           validator: (value) {
-            if (value == null || value.trim().isEmpty) {
-              return ConstsValuesManager.enterYourPassword;
-            }
-            return null;
+            return AppValidators.passwordValidator(value);
           },
           keyboardType: TextInputType.visiblePassword,
           obscureText: true,
