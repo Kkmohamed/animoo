@@ -8,6 +8,7 @@ class ColorsManager {
   static const Color kGreyColor = Color(0xff505050);
   static const Color kGrey2Color = Color(0xff686F80);
   static const Color kGrey3Color = Color(0xff828282);
+  static const Color kGrey4Color = Color(0xff696969);
   static const Color kLightWhiteColor = Color(0xffF6F6F6);
   static const Color kRedColor = Color(0xffFC1B1A);
   static const Color kLightGreyColor = Color(0xffEDEDED);

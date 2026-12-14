@@ -4,6 +4,7 @@ class PaddingManager {
   PaddingManager._();
 
   /// Padding Width
+  static double pw4 = 4.w;
   static double pw14 = 18.w;
   static double pw18 = 18.w;
   static double pw20 = 20.w;

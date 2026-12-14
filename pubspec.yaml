@@ -35,6 +35,7 @@ dependencies:
   flutter_screenutil: ^5.9.3
   flutter_svg: ^2.5.1
   dotted_border: ^3.1.0
+  flutter_otp_text_field: ^2.0.1
 
 dev_dependencies:
 

@@ -1,5 +1,6 @@
 import 'package:animoo/core/widgets/unknown_route_page.dart';
 import 'package:animoo/view/login/screen/login_page.dart';
+import 'package:animoo/view/otp_verfication_code/screen/otp_verfication_code_page.dart';
 import 'package:animoo/view/signup/screen/signup_page.dart';
 import 'package:flutter/material.dart';
 
@@ -18,6 +19,11 @@ class RoutesManager {
       case RoutesName.forgetPassword:
         widget = ForgetPasswordPage();
         break;
+
+      case RoutesName.otpVerfication:
+        widget = OtpVerficationPage();
+        break;
+
       default:
         widget = UnknownRoutePage();
     }
@@ -29,4 +35,5 @@ class RoutesName {
   static const String loginPage = '/';
   static const String signupPage = '/signup';
   static const String forgetPassword = '/forgetPassword';
+  static const String otpVerfication = '/otpVerfication ';
 }

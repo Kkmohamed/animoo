@@ -1,21 +1,15 @@
 import 'package:animoo/core/resources/assets_values_manager.dart';
-import 'package:animoo/core/resources/border_radius_manager.dart';
 import 'package:animoo/core/resources/colors_manager.dart';
 import 'package:animoo/core/resources/fonts_size_manager.dart';
 import 'package:animoo/core/resources/height_manager.dart';
-import 'package:animoo/core/resources/padding_manager.dart';
+import 'package:animoo/core/widgets/custom_required_field.dart';
+import 'package:animoo/core/widgets/custom_required_password_field.dart';
 import 'package:animoo/core/widgets/spacing/vertical_space.dart';
-import 'package:animoo/view/signup/widget/password_field_sign_up_page.dart';
-import 'package:animoo/view/signup/widget/phone_field_sign_up_page.dart';
 import 'package:animoo/view/signup/widget/required_rules_for_password_sign_up_page.dart';
-import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/resources/consts_values.dart';
-import 'confirm_password_field_sign_up_page.dart';
-import 'email_field_sign_up_page.dart';
-import 'first_name_field_sign_up_page.dart';
-import 'last_name_field_sign_up_page.dart';
+import '../../../core/widgets/custom_select_image_widget.dart';
 
 class SignUpForm extends StatelessWidget {
   const new({
@@ -34,19 +28,48 @@ class SignUpForm extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          FirstNameFieldSignUpPage(),
-          LastNameFieldSignUpPage(),
-          EmailFieldSignUpPage(),
-          PhoneFieldSignUpPage(),
-          PasswordFieldSignUpPage(
-            onPressedAtEye: onPressedAtEye,
-            visible: visible,
+          CustomRequiredField(
+            title: ConstsValuesManager.firstName,
+            hintText: ConstsValuesManager.enterYourFirstName,
+            controller: TextEditingController(),
           ),
+          VerticalSpace(height: HeightManager.h16),
+          CustomRequiredField(
+            title: ConstsValuesManager.lastName,
+            hintText: ConstsValuesManager.enterYourLastName,
+            controller: TextEditingController(),
+          ),
+          VerticalSpace(height: HeightManager.h16),
+          CustomRequiredField(
+            title: ConstsValuesManager.email,
+            hintText: ConstsValuesManager.enterYourEmailAddress,
+            controller: TextEditingController(),
+          ),
+          VerticalSpace(height: HeightManager.h16),
+          CustomRequiredField(
+            title: ConstsValuesManager.phone,
+            hintText: ConstsValuesManager.enterYourPhone,
+            controller: TextEditingController(),
+          ),
+          VerticalSpace(height: HeightManager.h16),
+          CustomRequiredPasswordField(
+            onPressedAtEye: () {},
+            visible: true,
+            title: ConstsValuesManager.password,
+            hintText: ConstsValuesManager.enterYourPassword,
+            controller: TextEditingController(),
+          ),
+          VerticalSpace(height: HeightManager.h8),
           RequiredRulesForPasswordSignUpPage(),
-          ConfirmPasswordFieldSignUpPage(
-            onPressedAtEye: onPressedAtEye,
-            visible: visible,
+          VerticalSpace(height: HeightManager.h16),
+          CustomRequiredPasswordField(
+            onPressedAtEye: () {},
+            visible: true,
+            title: ConstsValuesManager.confirmPassword,
+            hintText: ConstsValuesManager.enterYourPassword,
+            controller: TextEditingController(),
           ),
+          VerticalSpace(height: HeightManager.h16),
           Text(
             ConstsValuesManager.uploadImageForYourProfile,
             style: TextStyle(
@@ -57,41 +80,7 @@ class SignUpForm extends StatelessWidget {
             ),
           ),
           VerticalSpace(height: HeightManager.h8),
-          SizedBox(
-            width: double.infinity,
-            child: DottedBorder(
-              options: RoundedRectDottedBorderOptions(
-                padding: EdgeInsets.symmetric(
-                  vertical: PaddingManager.ph67,
-                  horizontal: PaddingManager.pw20,
-                ),
-                radius: Radius.circular(BorderRadiusManager.br10),
-                color: ColorsManager.kPrimaryColor,
-              ),
-              child: SizedBox(
-                width: double.infinity,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.image,
-                      color: ColorsManager.kPrimaryColor,
-                      size: FontsSizeManager.s28,
-                    ),
-                    VerticalSpace(height: HeightManager.h16),
-                    Text(
-                      ConstsValuesManager.selectfile,
-                      style: TextStyle(
-                        fontSize: FontsSizeManager.s16,
-                        fontWeight: FontWeight.w500,
-                        fontFamily: FontsManager.poppinsFontFamily,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          CustomSelectImageWidget(),
           VerticalSpace(height: HeightManager.h28),
         ],
       ),

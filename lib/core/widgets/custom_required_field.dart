@@ -1,6 +1,5 @@
 import 'package:animoo/core/resources/assets_values_manager.dart';
 import 'package:animoo/core/resources/colors_manager.dart';
-import 'package:animoo/core/resources/consts_values.dart';
 import 'package:animoo/core/resources/fonts_size_manager.dart';
 import 'package:animoo/core/resources/height_manager.dart';
 import 'package:animoo/core/widgets/custom_text_form_field.dart';
@@ -8,9 +7,19 @@ import 'package:animoo/core/widgets/spacing/vertical_space.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-class FirstNameFieldSignUpPage extends StatelessWidget {
-  const FirstNameFieldSignUpPage({super.key});
+class CustomRequiredField extends StatelessWidget {
+  const new({
+    super.key,
+    required this.title,
+    required this.hintText,
+    required this.controller,
+    this.validator,
+  });
 
+  final String title;
+  final String hintText;
+  final String? Function(String?)? validator;
+  final TextEditingController controller;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -18,7 +27,7 @@ class FirstNameFieldSignUpPage extends StatelessWidget {
         Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            ConstsValuesManager.firstName,
+            title,
             style: TextStyle(
               fontSize: FontsSizeManager.s16,
               color: ColorsManager.kGreyColor,
@@ -28,19 +37,11 @@ class FirstNameFieldSignUpPage extends StatelessWidget {
         ),
         VerticalSpace(height: HeightManager.h6),
         CustomTextFormField(
-          controller: TextEditingController(),
-          keyboardType: TextInputType.text,
-          validator: (value) {
-            if (value == null || value.trim().isEmpty) {
-              return ConstsValuesManager.enterYourFirstName;
-            }
-
-            ///Add email validation
-            return null;
-          },
-          hintText: ConstsValuesManager.enterYourFirstName,
+          controller: controller,
+          keyboardType: TextInputType.emailAddress,
+          validator: validator,
+          hintText: hintText,
         ),
-        VerticalSpace(height: HeightManager.h16),
       ],
     );
   }
