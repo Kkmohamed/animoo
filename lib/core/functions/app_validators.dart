@@ -44,6 +44,18 @@ class AppValidators {
     return null;
   }
 
+  static String? confirmPasswordValidator(
+    String? valuePassword,
+    String? valueConfirmPassword,
+  ) {
+    if (valuePassword == null || valuePassword.trim().isEmpty) {
+      return ConstsValuesManager.enterYourPassword;
+    } else if (valuePassword != valueConfirmPassword) {
+      return ConstsValuesManager.passwordAndConfirmPasswordMustBeTheSame;
+    }
+    return null;
+  }
+
   static bool isPassword(String value) {
     String pattern =
         r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).{12,}$';

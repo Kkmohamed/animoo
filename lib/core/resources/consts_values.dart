@@ -50,14 +50,38 @@ class ConstsValuesManager {
   static const String pleaseEnterAValidEmail = "Please Enter A Valid Email";
   static const String pleaseEnterAValidPhoneNumber =
       "Please Enter A Valid Phone Number";
+
+  static const String title = "title";
+
+  static const String valid = "valid";
+
+  static const String passwordAndConfirmPasswordMustBeTheSame =
+      "Password And Confirm Password Must Be The Same";
+
+  static const String enterYourConfirmPassword = "Enter Your Confirm Password";
 }
 
 class ConstsListManager {
   static List<Map<String, dynamic>> passwordRulrsRequirements = [
-    {"title": 'Minimum 12 characters', "valid": false},
-    {"title": 'At least one uppercase letter', "valid": false},
-    {"title": 'At least one lowercase letter', "valid": false},
-    {"title": 'At least one special character', "valid": false},
-    {"title": 'At least one number', "valid": false},
+    {
+      ConstsValuesManager.title: 'Minimum 12 characters',
+      ConstsValuesManager.valid: false,
+    },
+    {
+      ConstsValuesManager.title: 'At least one uppercase letter',
+      ConstsValuesManager.valid: false,
+    },
+    {
+      ConstsValuesManager.title: 'At least one lowercase letter',
+      ConstsValuesManager.valid: false,
+    },
+    {
+      ConstsValuesManager.title: 'At least one special character',
+      ConstsValuesManager.valid: false,
+    },
+    {
+      ConstsValuesManager.title: 'At least one number',
+      ConstsValuesManager.valid: false,
+    },
   ];
 }

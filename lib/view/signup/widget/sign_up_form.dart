@@ -1,8 +1,12 @@
+import 'dart:io';
+
 import 'package:animoo/core/functions/app_validators.dart';
 import 'package:animoo/core/resources/assets_values_manager.dart';
 import 'package:animoo/core/resources/colors_manager.dart';
+import 'package:animoo/core/resources/extensions.dart';
 import 'package:animoo/core/resources/fonts_size_manager.dart';
 import 'package:animoo/core/resources/height_manager.dart';
+import 'package:animoo/core/widgets/custom_required_confirm_password_field.dart';
 import 'package:animoo/core/widgets/custom_required_field.dart';
 import 'package:animoo/core/widgets/custom_required_password_field.dart';
 import 'package:animoo/core/widgets/spacing/vertical_space.dart';
@@ -27,6 +31,8 @@ class SignUpForm extends StatelessWidget {
     required this.onPressedAtEyeConfirmPassword,
     required this.visibleConfirmPassword,
     required this.onChangedPassword,
+    required this.fileImage,
+    required this.onTapAtSelectImage,
   });
   final GlobalKey<FormState> formKey;
   final void Function()? onPressedAtEyePassword;
@@ -39,8 +45,9 @@ class SignUpForm extends StatelessWidget {
   final TextEditingController phoneController;
   final TextEditingController passwordController;
   final TextEditingController confirmPasswordController;
-
   final Function(String value) onChangedPassword;
+  final File? fileImage;
+  final Function() onTapAtSelectImage;
 
   @override
   Widget build(BuildContext context) {
@@ -97,13 +104,11 @@ class SignUpForm extends StatelessWidget {
           VerticalSpace(height: HeightManager.h8),
           RequiredRulesForPasswordSignUpPage(),
           VerticalSpace(height: HeightManager.h16),
-          CustomRequiredPasswordField(
+          CustomRequiredConfirmPasswordField(
             onChanged: onChangedPassword,
-            useValidate: false,
             onPressedAtEye: onPressedAtEyeConfirmPassword,
             visible: visibleConfirmPassword,
-            title: ConstsValuesManager.confirmPassword,
-            hintText: ConstsValuesManager.enterYourPassword,
+            password: passwordController.getText,
             controller: confirmPasswordController,
           ),
           VerticalSpace(height: HeightManager.h16),
@@ -117,7 +122,10 @@ class SignUpForm extends StatelessWidget {
             ),
           ),
           VerticalSpace(height: HeightManager.h8),
-          CustomSelectImageWidget(),
+          CustomSelectImageWidget(
+            file: fileImage,
+            onTapAtSelectImage: onTapAtSelectImage,
+          ),
           VerticalSpace(height: HeightManager.h28),
         ],
       ),

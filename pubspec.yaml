@@ -39,6 +39,7 @@ dependencies:
   pretty_dio_logger: ^1.4.0
   connectivity_plus: ^7.3.2
   flutter_otp_text_field: ^2.0.1
+  image_picker: ^1.2.4
 
 dev_dependencies:
 

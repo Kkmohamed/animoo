@@ -31,8 +31,8 @@ class RequiredRulesForPasswordSignUpPage extends StatelessWidget {
             return VerticalSpace(height: HeightManager.h5);
           },
           itemBuilder: (context, index) {
-            bool isValid =
-                ConstsListManager.passwordRulrsRequirements[index]["valid"];
+            bool isValid = ConstsListManager
+                .passwordRulrsRequirements[index][ConstsValuesManager.valid];
             return RichText(
               text: TextSpan(
                 children: [
@@ -43,8 +43,10 @@ class RequiredRulesForPasswordSignUpPage extends StatelessWidget {
                   ),
                   WidgetSpan(child: HorizontalSpace(width: WidthManager.w2)),
                   TextSpan(
-                    text: ConstsListManager
-                        .passwordRulrsRequirements[index]["title"],
+                    text:
+                        ConstsListManager
+                            .passwordRulrsRequirements[index][ConstsValuesManager
+                            .title],
 
                     style: TextStyle(
                       color: isValid

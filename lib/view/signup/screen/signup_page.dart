@@ -48,53 +48,9 @@ class _SignupPageState extends State<SignupPage> {
                   VerticalSpace(height: HeightManager.h9_15),
                   TitleSignUp(),
                   SignUpForm(
+                    fileImage: signUpController.fileImage,
                     onChangedPassword: (value) {
-                      if (value.length < 12) {
-                        ConstsListManager
-                                .passwordRulrsRequirements[0]["valid"] =
-                            false;
-                      } else {
-                        ConstsListManager
-                                .passwordRulrsRequirements[0]["valid"] =
-                            true;
-                      }
-                      if (!value.contains(RegExp(r"[A-Z]"))) {
-                        ConstsListManager
-                                .passwordRulrsRequirements[1]["valid"] =
-                            false;
-                      } else {
-                        ConstsListManager
-                                .passwordRulrsRequirements[1]["valid"] =
-                            true;
-                      }
-
-                      if (!value.contains(RegExp(r"[a-z]"))) {
-                        ConstsListManager
-                                .passwordRulrsRequirements[2]["valid"] =
-                            false;
-                      } else {
-                        ConstsListManager
-                                .passwordRulrsRequirements[2]["valid"] =
-                            true;
-                      }
-                      if (!value.contains(RegExp(r"[0-9]"))) {
-                        ConstsListManager
-                                .passwordRulrsRequirements[4]["valid"] =
-                            false;
-                      } else {
-                        ConstsListManager
-                                .passwordRulrsRequirements[4]["valid"] =
-                            true;
-                      }
-                      if (!value.contains(RegExp(r"[!@#$%^&*()]"))) {
-                        ConstsListManager
-                                .passwordRulrsRequirements[3]["valid"] =
-                            false;
-                      } else {
-                        ConstsListManager
-                                .passwordRulrsRequirements[3]["valid"] =
-                            true;
-                      }
+                      signUpController.onChangePassword(value);
                       setState(() {});
                     },
                     formKey: signUpController.formKey,
@@ -110,6 +66,10 @@ class _SignupPageState extends State<SignupPage> {
                     visiblePassword: signUpController.visiblePassword,
                     visibleConfirmPassword:
                         signUpController.visibleConfirmPassword,
+                    onTapAtSelectImage: () {
+                      signUpController.onTapAtSelectImage();
+                      setState(() {});
+                    },
                   ),
                   AppButton(
                     onPressed: () async {
