@@ -74,6 +74,8 @@ class ConstsValuesManager {
       "No internet connection or server is unreachable";
   static const String unknown = "An unknown error occurred. Please try again";
   static const String transformTimeout = "Data transformation timeout";
+
+  static const String image = 'image';
 }
 
 class ConstsListManager {

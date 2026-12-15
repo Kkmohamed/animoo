@@ -24,6 +24,7 @@ class LoginForm extends StatelessWidget {
       child: Column(
         children: [
           CustomRequiredField(
+            keyboardType: TextInputType.emailAddress,
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
                 return ConstsValuesManager.enterYourEmailAddress;
@@ -34,31 +35,6 @@ class LoginForm extends StatelessWidget {
             hintText: ConstsValuesManager.enterYourEmailAddress,
             controller: TextEditingController(),
           ),
-          // Align(
-          //   alignment: Alignment.centerLeft,
-          //   child: Text(
-          //     ConstsValuesManager.email,
-          //     style: TextStyle(
-          //       fontSize: FontsSizeManager.s16,
-          //       color: ColorsManager.kGreyColor,
-          //       fontFamily: FontsManager.poppinsFontFamily,
-          //     ),
-          //   ),
-          // ),
-          // VerticalSpace(height: HeightManager.h6),
-          // CustomTextFormField(
-          //   controller: TextEditingController(),
-          //   keyboardType: TextInputType.emailAddress,
-          //   validator: (value) {
-          //     if (value == null || value.trim().isEmpty) {
-          //       return ConstsValuesManager.enterYourEmailAddress;
-          //     }
-          //
-          //     ///Add email validation
-          //     return null;
-          //   },
-          //   hintText: ConstsValuesManager.enterYourEmailAddress,
-          // ),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredPasswordField(
             title: ConstsValuesManager.password,

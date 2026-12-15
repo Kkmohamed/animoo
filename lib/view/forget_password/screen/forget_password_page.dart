@@ -53,6 +53,7 @@ class ForgetPasswordPage extends StatelessWidget {
                 ),
                 VerticalSpace(height: HeightManager.h58),
                 CustomRequiredField(
+                  keyboardType: TextInputType.emailAddress,
                   title: ConstsValuesManager.email,
                   hintText: ConstsValuesManager.enterYourEmailAddress,
                   controller: TextEditingController(),

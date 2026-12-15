@@ -4,9 +4,9 @@ import 'package:animoo/core/error/server_exception.dart';
 import 'package:animoo/core/resources/consts_values.dart';
 import 'package:dio/dio.dart';
 
-class ApiService extends ApiConsumer {
+class DioService extends ApiConsumer {
   Dio dio;
-  ApiService(this.dio) {
+  DioService(this.dio) {
     dio.options.baseUrl = ApiConstants.baseUrl;
   }
   @override
@@ -31,7 +31,7 @@ class ApiService extends ApiConsumer {
   Future<dynamic> post({
     required String path,
     Map<String, dynamic>? queryParameters,
-    required Map<String, dynamic> body,
+    required Object body,
   }) async {
     try {
       Response response = await dio.post(

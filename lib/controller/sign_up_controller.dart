@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:animoo/core/enums/select_image_status.dart';
 import 'package:animoo/core/functions/show_select_image_model_bottom_sheet.dart';
 import 'package:animoo/core/resources/extensions.dart';
+import 'package:animoo/data/network/auth_api.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -111,13 +112,13 @@ class SignUpController {
     }
   }
 
-  void onTapSignUp() {
+  void onTapSignUp() async {
     if (selectImageStatus == SelectImageStatus.normal) {
       selectImageStatus = SelectImageStatus.noImageSelected;
     }
     if (formKey.currentState?.validate() ??
         false && selectImageStatus == SelectImageStatus.imageSelected) {
-      print("Hello");
+      await AuthApi.signup(fileImage!);
     }
   }
 

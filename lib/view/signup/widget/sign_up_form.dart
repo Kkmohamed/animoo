@@ -62,6 +62,7 @@ class SignUpForm extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomRequiredField(
+            keyboardType: TextInputType.name,
             onChanged: onChanged,
             validator: (value) {
               return AppValidators.firstNameValidator(value);
@@ -72,6 +73,7 @@ class SignUpForm extends StatelessWidget {
           ),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredField(
+            keyboardType: TextInputType.name,
             onChanged: onChanged,
             validator: (value) {
               return AppValidators.lastNameValidator(value);
@@ -82,6 +84,7 @@ class SignUpForm extends StatelessWidget {
           ),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredField(
+            keyboardType: TextInputType.emailAddress,
             onChanged: onChanged,
             title: ConstsValuesManager.email,
             hintText: ConstsValuesManager.enterYourEmailAddress,
@@ -92,6 +95,7 @@ class SignUpForm extends StatelessWidget {
           ),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredField(
+            keyboardType: TextInputType.phone,
             onChanged: onChanged,
             title: ConstsValuesManager.phone,
             hintText: ConstsValuesManager.enterYourPhone,
