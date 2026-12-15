@@ -45,6 +45,7 @@ class CustomRequiredPasswordField extends StatelessWidget {
         ),
         VerticalSpace(height: HeightManager.h6),
         CustomTextFormField(
+          useDefaultErrorBuilder: false,
           controller: controller,
           validator: useValidate
               ? (value) {
@@ -52,7 +53,7 @@ class CustomRequiredPasswordField extends StatelessWidget {
                 }
               : null,
           keyboardType: TextInputType.visiblePassword,
-          obscureText: true,
+          obscureText: !visible,
           onChanged: onChanged,
           suffixIcon: IconButton(
             padding: EdgeInsets.zero,

@@ -54,8 +54,14 @@ class _SignupPageState extends State<SignupPage> {
                       setState(() {});
                     },
                     formKey: signUpController.formKey,
-                    onPressedAtEyePassword: () {},
-                    onPressedAtEyeConfirmPassword: () {},
+                    onPressedAtEyePassword: () {
+                      signUpController.onPressedAtEyePassword();
+                      setState(() {});
+                    },
+                    onPressedAtEyeConfirmPassword: () {
+                      signUpController.onPressedAtEyeConfirmPassword();
+                      setState(() {});
+                    },
                     firstNameController: signUpController.firstNameController,
                     lastNameController: signUpController.lastNameController,
                     emailController: signUpController.emailController,
@@ -66,18 +72,23 @@ class _SignupPageState extends State<SignupPage> {
                     visiblePassword: signUpController.visiblePassword,
                     visibleConfirmPassword:
                         signUpController.visibleConfirmPassword,
-                    onTapAtSelectImage: () {
-                      signUpController.onTapAtSelectImage();
+                    onTapAtSelectImage: () async {
+                      await signUpController.onTapAtSelectImage(context);
+                      setState(() {});
+                    },
+                    selectImageStatus: signUpController.selectImageStatus,
+                    onChanged: (String value) {
+                      signUpController.onChanged(value);
                       setState(() {});
                     },
                   ),
                   AppButton(
-                    onPressed: () async {
-                      if (signUpController.formKey.currentState?.validate() ??
-                          false) {
-                        print("valid");
-                      }
-                    },
+                    onPressed: signUpController.signUpActive
+                        ? () async {
+                            signUpController.onTapSignUp();
+                            setState(() {});
+                          }
+                        : null,
                     text: ConstsValuesManager.signUp,
                   ),
                   VerticalSpace(height: HeightManager.h8),

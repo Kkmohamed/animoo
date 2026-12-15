@@ -47,7 +47,7 @@ class CustomRequiredConfirmPasswordField extends StatelessWidget {
             return AppValidators.confirmPasswordValidator(value, password);
           },
           keyboardType: TextInputType.visiblePassword,
-          obscureText: true,
+          obscureText: !visible,
           onChanged: onChanged,
           suffixIcon: IconButton(
             padding: EdgeInsets.zero,

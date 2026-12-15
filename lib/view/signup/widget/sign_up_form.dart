@@ -13,6 +13,7 @@ import 'package:animoo/core/widgets/spacing/vertical_space.dart';
 import 'package:animoo/view/signup/widget/required_rules_for_password_sign_up_page.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/enums/select_image_status.dart';
 import '../../../core/resources/consts_values.dart';
 import '../../../core/widgets/custom_select_image_widget.dart';
 
@@ -33,6 +34,8 @@ class SignUpForm extends StatelessWidget {
     required this.onChangedPassword,
     required this.fileImage,
     required this.onTapAtSelectImage,
+    required this.selectImageStatus,
+    required this.onChanged,
   });
   final GlobalKey<FormState> formKey;
   final void Function()? onPressedAtEyePassword;
@@ -48,6 +51,8 @@ class SignUpForm extends StatelessWidget {
   final Function(String value) onChangedPassword;
   final File? fileImage;
   final Function() onTapAtSelectImage;
+  final SelectImageStatus selectImageStatus;
+  final Function(String value) onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +62,7 @@ class SignUpForm extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomRequiredField(
+            onChanged: onChanged,
             validator: (value) {
               return AppValidators.firstNameValidator(value);
             },
@@ -66,6 +72,7 @@ class SignUpForm extends StatelessWidget {
           ),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredField(
+            onChanged: onChanged,
             validator: (value) {
               return AppValidators.lastNameValidator(value);
             },
@@ -75,6 +82,7 @@ class SignUpForm extends StatelessWidget {
           ),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredField(
+            onChanged: onChanged,
             title: ConstsValuesManager.email,
             hintText: ConstsValuesManager.enterYourEmailAddress,
             controller: emailController,
@@ -84,6 +92,7 @@ class SignUpForm extends StatelessWidget {
           ),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredField(
+            onChanged: onChanged,
             title: ConstsValuesManager.phone,
             hintText: ConstsValuesManager.enterYourPhone,
             controller: phoneController,
@@ -94,7 +103,10 @@ class SignUpForm extends StatelessWidget {
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredPasswordField(
             useValidate: false,
-            onChanged: onChangedPassword,
+            onChanged: (value) {
+              onChangedPassword(value);
+              onChanged(value);
+            },
             onPressedAtEye: onPressedAtEyePassword,
             visible: visiblePassword,
             title: ConstsValuesManager.password,
@@ -105,7 +117,10 @@ class SignUpForm extends StatelessWidget {
           RequiredRulesForPasswordSignUpPage(),
           VerticalSpace(height: HeightManager.h16),
           CustomRequiredConfirmPasswordField(
-            onChanged: onChangedPassword,
+            onChanged: (value) {
+              onChangedPassword(value);
+              onChanged(value);
+            },
             onPressedAtEye: onPressedAtEyeConfirmPassword,
             visible: visibleConfirmPassword,
             password: passwordController.getText,
@@ -123,6 +138,7 @@ class SignUpForm extends StatelessWidget {
           ),
           VerticalSpace(height: HeightManager.h8),
           CustomSelectImageWidget(
+            selectImageStatus: selectImageStatus,
             file: fileImage,
             onTapAtSelectImage: onTapAtSelectImage,
           ),

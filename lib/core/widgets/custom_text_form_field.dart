@@ -18,6 +18,7 @@ class CustomTextFormField extends StatelessWidget {
     this.textAlign,
     this.focusNode,
     this.onChanged,
+    this.useDefaultErrorBuilder = true,
   });
 
   final String? hintText;
@@ -31,11 +32,15 @@ class CustomTextFormField extends StatelessWidget {
   final TextAlign? textAlign;
   final FocusNode? focusNode;
   final Function(String)? onChanged;
+  final bool useDefaultErrorBuilder;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       // height: HeightManager.h44,
       child: TextFormField(
+        errorBuilder: useDefaultErrorBuilder == true
+            ? null
+            : (context, errorText) => SizedBox(),
         focusNode: focusNode,
         textAlign: textAlign ?? TextAlign.start,
         controller: controller,

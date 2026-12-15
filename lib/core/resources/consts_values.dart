@@ -59,6 +59,21 @@ class ConstsValuesManager {
       "Password And Confirm Password Must Be The Same";
 
   static const String enterYourConfirmPassword = "Enter Your Confirm Password";
+  static const String camera = "Camera";
+  static const String photoGallery = "Photo Gallery";
+
+  static const String someThingWentWrong = "Something Went Wrong";
+
+  // Dio Exception Error Messages
+  static const String connectionTimeout = "Connection timeout with API server";
+  static const String sendTimeout = "Send timeout with API server";
+  static const String receiveTimeout = "Receive timeout with API server";
+  static const String badCertificate = "Bad certificate with API server";
+  static const String badResponse = "Bad response from API server";
+  static const String connectionError =
+      "No internet connection or server is unreachable";
+  static const String unknown = "An unknown error occurred. Please try again";
+  static const String transformTimeout = "Data transformation timeout";
 }
 
 class ConstsListManager {

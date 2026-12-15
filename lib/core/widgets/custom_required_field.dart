@@ -14,12 +14,14 @@ class CustomRequiredField extends StatelessWidget {
     required this.hintText,
     required this.controller,
     this.validator,
+    this.onChanged,
   });
 
   final String title;
   final String hintText;
   final String? Function(String? value)? validator;
   final TextEditingController controller;
+  final Function(String)? onChanged;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -37,6 +39,7 @@ class CustomRequiredField extends StatelessWidget {
         ),
         VerticalSpace(height: HeightManager.h6),
         CustomTextFormField(
+          onChanged: onChanged,
           controller: controller,
           keyboardType: TextInputType.emailAddress,
           validator: validator,
